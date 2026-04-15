@@ -5,12 +5,18 @@ import { setupApp } from "./setup-app";
 const app = express();
 setupApp(app);
  
+export { app };
+export default app;
+
 // порт приложения
 const PORT = process.env.PORT || 5001;
  
-// запуск приложения
-app.listen(PORT, () => {
-  const url = `http://localhost:${PORT}`;
-  console.log(`Server is running on port ${PORT}`);
-  console.log(url);
-});
+// На Vercel приложение должно экспортироваться как handler без listen.
+if (!process.env.VERCEL) {
+  // запуск приложения
+  app.listen(PORT, () => {
+    const url = `http://localhost:${PORT}`;
+    console.log(`Server is running on port ${PORT}`);
+    console.log(url);
+  });
+}
