@@ -131,9 +131,10 @@ videoRouter.post("/", (req, res) => {
   const createdAt = new Date();
   const publicationDate = new Date(createdAt);
   publicationDate.setUTCDate(publicationDate.getUTCDate() + 1);
+  const nextId = db.videos.length ? Math.max(...db.videos.map((v) => v.id)) + 1 : 1;
 
   const newVideo: Video = {
-    id: Date.now(),
+    id: nextId,
     title,
     author,
     canBeDownloaded: false,
