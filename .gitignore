@@ -1,0 +1,13 @@
+.info/
+node_modules/
+dist/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+*.log
+.DS_Store
+coverage/
