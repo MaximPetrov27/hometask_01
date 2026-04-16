@@ -5,7 +5,9 @@ import { videoRouter } from "./api/videos/routes/videos.router";
 export const setupApp = (app: Express) => {
   app.use(express.json()); // middleware для парсинга JSON в теле запроса
 
-  // routes current local
+  // routes for autotests and local run
+  app.use("/testing", testingRouter);
+  app.use("/videos", videoRouter);
   app.use("/api/testing", testingRouter);
   app.use("/api/videos", videoRouter);
 
